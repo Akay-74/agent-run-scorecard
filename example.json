@@ -1,0 +1,5 @@
+{
+  "claim": "The classroom kit inventory export is complete and saved as kits.csv.",
+  "expected": {"filename": "kits.csv", "columns": ["kit", "count"], "row_count": 3},
+  "witness": {"filename": "kits.csv", "origin": "fixture", "csv_text": "kit,count\nbrush,2\ncard,5\n"}
+}

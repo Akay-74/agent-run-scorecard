@@ -1,0 +1,88 @@
+Agent Run Scorecard v3: verification recorded 2026-11-30 UTC
+Python 3.12.14
+v24.22.3
+
+Python suite (includes an Ollama HTTP stub, not real model inference):
+test_disagreement_and_abstention (test_llm_claim.LocalClaimIntegration.test_disagreement_and_abstention) ... ok
+test_explicit_opt_in_and_no_silent_fallback (test_llm_claim.LocalClaimIntegration.test_explicit_opt_in_and_no_silent_fallback) ... ok
+test_http_error_cannot_trigger_fallback_or_redirect (test_llm_claim.LocalClaimIntegration.test_http_error_cannot_trigger_fallback_or_redirect) ... ok
+test_malformed_or_extra_model_output_is_rejected (test_llm_claim.LocalClaimIntegration.test_malformed_or_extra_model_output_is_rejected) ... ok
+test_only_claim_sent_and_witness_still_decides (test_llm_claim.LocalClaimIntegration.test_only_claim_sent_and_witness_still_decides) ... ok
+test_timeout_escalates_without_fallback (test_llm_claim.LocalClaimIntegration.test_timeout_escalates_without_fallback) ... ok
+test_valid_label_never_overrides_hedging (test_llm_claim.LocalClaimIntegration.test_valid_label_never_overrides_hedging) ... ok
+test_wrong_model_and_truncated_response_are_rejected (test_llm_claim.LocalClaimIntegration.test_wrong_model_and_truncated_response_are_rejected) ... ok
+test_bad_json_returns_400 (test_scorecard.HTTPTests.test_bad_json_returns_400) ... 127.0.0.1 - - [30/Nov/2026 22:44:13] "POST /evaluate HTTP/1.1" 400 -
+ok
+test_evaluate_real_http_request (test_scorecard.HTTPTests.test_evaluate_real_http_request) ... 127.0.0.1 - - [30/Nov/2026 22:44:13] "POST /evaluate HTTP/1.1" 200 -
+ok
+test_foreign_origin_rejected (test_scorecard.HTTPTests.test_foreign_origin_rejected) ... 127.0.0.1 - - [30/Nov/2026 22:44:13] "POST /evaluate HTTP/1.1" 403 -
+ok
+test_ui_and_script_served (test_scorecard.HTTPTests.test_ui_and_script_served) ... 127.0.0.1 - - [30/Nov/2026 22:44:13] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 22:44:13] "GET /app.js HTTP/1.1" 200 -
+ok
+test_bad_csv_quoting (test_scorecard.ScoreTests.test_bad_csv_quoting) ... ok
+test_confidence_abstains_with_matching_artifact (test_scorecard.ScoreTests.test_confidence_abstains_with_matching_artifact) ... ok
+test_contradictory_claim_in_rules_mode (test_scorecard.ScoreTests.test_contradictory_claim_in_rules_mode) ... ok
+test_exact_match (test_scorecard.ScoreTests.test_exact_match) ... ok
+test_invalid_requirements (test_scorecard.ScoreTests.test_invalid_requirements) ... ok
+test_missing_evidence (test_scorecard.ScoreTests.test_missing_evidence) ... ok
+test_oversized_evidence_is_rejected (test_scorecard.ScoreTests.test_oversized_evidence_is_rejected) ... ok
+test_ragged_csv (test_scorecard.ScoreTests.test_ragged_csv) ... ok
+test_recovery_keeps_original_result (test_scorecard.ScoreTests.test_recovery_keeps_original_result) ... ok
+test_same_agent_is_not_independent (test_scorecard.ScoreTests.test_same_agent_is_not_independent) ... ok
+test_short_export (test_scorecard.ScoreTests.test_short_export) ... ok
+test_unknown_origin_is_denied (test_scorecard.ScoreTests.test_unknown_origin_is_denied) ... ok
+test_unseen_telescope_log (test_scorecard.ScoreTests.test_unseen_telescope_log) ... ok
+test_utf8_bom_csv_hashes_original_content (test_scorecard.ScoreTests.test_utf8_bom_csv_hashes_original_content) ... ok
+test_wrong_filename (test_scorecard.ScoreTests.test_wrong_filename) ... ok
+test_wrong_order (test_scorecard.ScoreTests.test_wrong_order) ... ok
+test_zero_rows_with_header (test_scorecard.ScoreTests.test_zero_rows_with_header) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.622s
+
+OK
+
+Browser logic in Node (not real Chromium):
+✔ file recovery preserves original bytes and exports chronological decisions without CSV contents (6.381099ms)
+✔ invalid upload keeps prior input; manual CSV edits replace file data (2.172838ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.873114
+
+CLI sample:
+{
+  "route": "false_done",
+  "decisions": [
+    {
+      "kind": "claim",
+      "outcome": "complete",
+      "reason": "local Naive Bayes; confidence clear. Top class complete; model score 100% (not calibrated)."
+    },
+    {
+      "kind": "permission",
+      "outcome": "allowed",
+      "reason": "Accept only independently supplied synthetic evidence."
+    },
+    {
+      "kind": "evidence",
+      "outcome": "fail",
+      "reason": "2 data rows instead of 3."
+    },
+    {
+      "kind": "route",
+      "outcome": "false_done",
+      "reason": "A clear completion claim conflicts with the independent witness. Review and provide corrected evidence."
+    }
+  ],
+  "digest": "88c79b4cc114de80c6195949879c3538653a7ee6813d50c862aab34a669dfc21",
+  "observed_rows": 2
+}
+
+Real Chromium: runner present but the Chromium executable it requires is missing.
+Live LLM inference: not run; Ollama and weights not installed in test environment.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Run Scorecard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">AGENT INFRASTRUCTURE <span>·</span> LOCAL PROTOTYPE</div>
+      <h1>Agent Run Scorecard</h1>
+      <p>A claim isn’t proof. Check a reporting agent’s “done” message against a separately supplied CSV artifact.</p>
+      <span class="badge">Synthetic data only · No external actions</span>
+    </header>
+    <div class="layout">
+      <form id="case">
+        <div class="form-head"><h2>Run inputs</h2><button type="button" class="secondary" id="load">Load sample</button></div>
+        <label>Agent claim<textarea id="claim" rows="3" maxlength="1200" required></textarea></label>
+        <label>Interpreter<select id="mode"><option value="model">Local text classifier</option><option value="rules">Rules-only baseline</option><option value="llm">Local LLM + agreement check (optional setup)</option></select></label>
+        <p class="hint">Optional local LLM mode sends only the synthetic claim to Ollama on this computer. Verify your local-only setup first.</p>
+        <fieldset id="contract"><legend>Expected output</legend>
+          <div class="split">
+            <label>Filename<input id="expected" maxlength="160" placeholder="kits.csv" required></label>
+            <label>Data rows<input id="rows" type="number" min="0" max="1000" required></label>
+          </div>
+          <label>Column names, in order<input id="columns" placeholder="kit,count" required></label>
+        </fieldset>
+        <fieldset><legend>Evidence from a separate source</legend>
+          <label>Witness origin<select id="origin"><option value="fixture">Separately supplied synthetic artifact</option><option value="agent">The same agent’s self-report</option></select></label>
+          <label>Open a synthetic CSV file<input id="file" type="file" accept=".csv,text/csv" aria-describedby="file-note"></label>
+          <p id="file-note" class="hint" role="status">Or paste the witness below. Nothing leaves this computer.</p>
+          <label>Observed filename<input id="observed" maxlength="160" placeholder="kits.csv"></label>
+          <label>Observed CSV<textarea id="csv" rows="5" spellcheck="false" maxlength="48000"></textarea></label>
+        </fieldset>
+        <div class="actions"><button id="evaluate">Evaluate attempt</button><button type="button" class="secondary" id="reset">New run</button></div>
+        <p class="hint">The first attempt locks its claim and requirements. Correct the witness and evaluate again to preserve both decisions.</p>
+        <p id="error" role="alert"></p>
+      </form>
+      <section class="report" aria-labelledby="trace-title">
+        <div class="form-head"><h2 id="trace-title">Decision trace</h2><button type="button" class="secondary" id="download" disabled>Download trace</button></div>
+        <p id="status" role="status">Nothing evaluated yet. Load the sample or enter your own synthetic case.</p>
+        <div id="attempts"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
